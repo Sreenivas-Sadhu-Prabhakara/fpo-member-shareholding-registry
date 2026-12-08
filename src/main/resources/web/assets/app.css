@@ -1,0 +1,97 @@
+/* FPO Member & Shareholding Registry — the few components the shared kit does not carry,
+   built from its tokens so light and dark both work. */
+.panel { margin: 22px 0; }
+.panel h2 { font-size: 1.15rem; margin: 26px 0 8px; }
+.panel h4 { margin: 18px 0 6px; font-size: .92rem; }
+.hint, p.hint { font-size: .85rem; color: var(--ink-3); max-width: 78ch; }
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 16px 0;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; align-items: end; }
+.grid2 .btnrow, .grid2 p.hint { grid-column: 1 / -1; }
+.field.check label { display: flex; gap: 8px; align-items: center; font-weight: 500; }
+.field input, .field select { width: 100%; }
+input[type=date] { font: inherit; padding: 9px 11px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.field.check input { width: auto; }
+@media (max-width: 720px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+.card-ish { border: 1px solid var(--line); border-top: 3px solid var(--tool); border-radius: var(--radius);
+  background: var(--surface); padding: 14px 16px; margin: 16px 0; }
+
+.tablewrap { overflow-x: auto; }
+table.board { width: 100%; border-collapse: collapse; font-size: .86rem; }
+table.board th, table.board td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.board th { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+table.board td.mono { font-family: var(--mono); font-size: .8rem; }
+table.board tr.sel td { background: color-mix(in srgb, var(--tool) 9%, transparent); }
+table.board tr.na td { color: var(--ink-3); }
+table.board button, table.board select { font: inherit; font-size: .78rem; cursor: pointer; padding: 3px 8px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+table.board button:hover { color: var(--ink); border-color: var(--ink-3); }
+.btn.danger:hover { color: var(--bad); border-color: var(--bad); }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: .72rem;
+  padding: 3px 8px; border-radius: 6px; white-space: nowrap; border: 1px solid var(--line-2);
+  background: var(--surface-2); color: var(--ink-2); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); }
+.chip.red { color: var(--bad); } .chip.red::before { background: var(--bad); }
+.chip.amber { color: var(--warn); } .chip.amber::before { background: var(--warn); }
+.chip.green { color: var(--ok); } .chip.green::before { background: var(--ok); }
+
+ul.findings { padding-left: 0; list-style: none; margin: 0; }
+ul.findings li { font-size: .88rem; padding: 7px 10px; margin: 0 0 6px; border-radius: 7px;
+  border: 1px solid var(--line); border-left: 3px solid var(--ink-3); background: var(--surface-2); }
+ul.findings li.bad { border-left-color: var(--bad); }
+ul.findings li.warn { border-left-color: var(--warn); }
+ul.findings li strong { text-transform: uppercase; font-size: .7rem; letter-spacing: .05em; margin-right: 6px; }
+ul.findings li.bad strong { color: var(--bad); }
+ul.findings li.warn strong { color: var(--warn); }
+
+.verdict-ok .v { color: var(--ok); }
+.verdict-bad .v { color: var(--bad); }
+
+.subcard { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin: 10px 0; background: var(--surface); }
+.subcard .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 8px; }
+.subcard .row input, .subcard .row select { font: inherit; font-size: .85rem; padding: 4px 8px; }
+.subcard details { margin-top: 6px; font-size: .84rem; }
+
+/* the printable index sheet served at /api/index.html */
+body.sheet { background: var(--surface); }
+body.sheet h1 { font-size: 1.4rem; margin: 20px 0 10px; }
+body.sheet table { border-collapse: collapse; width: 100%; font-size: .86rem; margin: 10px 0; }
+body.sheet th, body.sheet td { text-align: left; padding: 5px 8px; border: 1px solid var(--line-2); vertical-align: top; }
+body.sheet table.register thead th { background: var(--surface-2); font-size: .76rem; }
+body.sheet table.register { font-size: .8rem; }
+body.sheet tr.na td { color: var(--ink-3); }
+body.sheet .verdict { font-weight: 700; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--line-2); }
+body.sheet .verdict.ok { color: var(--ok); }
+body.sheet .verdict.bad { color: var(--bad); }
+body.sheet ul.findings li.bad strong { color: var(--bad); }
+body.sheet .legend { font-size: .8rem; color: var(--ink-3); }
+@media print {
+  .topbar, .foot, .themer { display: none; }
+  body.sheet { background: #fff; color: #000; }
+}
+
+/* tabs between the registry's sections */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 4px; border-bottom: 1px solid var(--line); }
+.tabs button { font: inherit; font-size: .88rem; padding: 8px 14px; border: 1px solid transparent; border-bottom: none;
+  border-radius: 8px 8px 0 0; background: none; color: var(--ink-2); cursor: pointer; }
+.tabs button[aria-selected="true"] { border-color: var(--line); background: var(--surface); color: var(--ink);
+  box-shadow: inset 0 3px 0 var(--tool); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+.stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--surface); }
+.stat .k { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+.stat .v { font-size: 1.3rem; font-weight: 700; font-family: var(--mono); }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0; }
+.checks label { display: flex; gap: 6px; align-items: center; font-size: .86rem; }
+table.board select.vote { padding: 2px 4px; }
+/* the data-file path can be long: keep the topbar on one line */
+.topbar #data-file { max-width: 42ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* registers are wide: use the whole page, landscape when printed */
+body.sheet .wrap { max-width: none; padding: 0 24px; }
+body.sheet p { margin: 4px 0; }
+@media print { @page { size: landscape; margin: 12mm; } body.sheet .tablewrap { overflow: visible; } }

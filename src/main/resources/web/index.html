@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>FPO Member &amp; Shareholding Registry · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> FPO Registry <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your registers are stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agriculture · producer companies · India</p>
+    <h1 id="company-title">FPO member &amp; shareholding registry</h1>
+    <p class="lede">The statutory member register, share allotments and transfers with distinctive numbers, the board, and AGM attendance and voting — kept in one file on this machine and printed as registers when the auditor asks.</p>
+    <div class="who">
+      <span class="pill">Farmer Producer Companies · CEOs and accountants</span>
+      <span class="pill reg">Companies Act 2013, Chapter XXIA · FPO scheme norms</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button type="button" role="tab" data-tab="members" aria-selected="false">Members</button>
+    <button type="button" role="tab" data-tab="shares" aria-selected="false">Shares</button>
+    <button type="button" role="tab" data-tab="board" aria-selected="false">Board</button>
+    <button type="button" role="tab" data-tab="meetings" aria-selected="false">Meetings</button>
+    <button type="button" role="tab" data-tab="company" aria-selected="false">Company</button>
+  </nav>
+
+  <!-- Overview -->
+  <section class="panel" data-panel="overview">
+    <div class="stats" id="stats"></div>
+    <h2>Checks</h2>
+    <p class="hint">Blockers are things the Act requires that the registers show are not met. Scheme norms are warnings with editable thresholds under Company.</p>
+    <ul class="findings" id="findings"></ul>
+    <h2>Registers</h2>
+    <p class="hint">Each register opens as a printable page, or downloads as CSV for a spreadsheet. Attendance and voting lists are under Meetings.</p>
+    <div class="tablewrap"><table class="board" id="registers"></table></div>
+  </section>
+
+  <!-- Members -->
+  <section class="panel" data-panel="members" hidden>
+    <h2>Members</h2>
+    <div class="field"><label for="member-filter">Find a member <span class="hint">name, folio or village</span></label><input type="search" id="member-filter"></div>
+    <div class="tablewrap"><table class="board" id="members"></table></div>
+    <div class="btnrow"><button class="btn ghost" type="button" id="new-member">Admit a member</button></div>
+
+    <div id="member-panel" class="card-ish" hidden>
+      <h3 id="member-title">Admit a member</h3>
+      <form id="member-form" class="grid2">
+        <div class="field"><label for="m-name">Name</label><input type="text" id="m-name" required></div>
+        <div class="field"><label for="m-guardian">Father's / spouse's name</label><input type="text" id="m-guardian"></div>
+        <div class="field"><label for="m-gender">Gender</label><select id="m-gender"><option value="F">Woman</option><option value="M">Man</option><option value="O">Other</option><option value="NA">Not stated</option></select></div>
+        <div class="field"><label for="m-category">Category</label><select id="m-category"><option value="INDIVIDUAL">Individual producer</option><option value="PRODUCER_INSTITUTION">Producer institution</option></select></div>
+        <div class="field"><label for="m-address">Address</label><input type="text" id="m-address"></div>
+        <div class="field"><label for="m-village">Village</label><input type="text" id="m-village"></div>
+        <div class="field"><label for="m-phone">Mobile</label><input type="tel" id="m-phone"></div>
+        <div class="field"><label for="m-produce">Main produce</label><input type="text" id="m-produce"></div>
+        <div class="field"><label for="m-idType">KYC document</label><select id="m-idType">
+          <option value="NONE">None yet</option><option value="AADHAAR_LAST4">Aadhaar (last 4 digits only)</option>
+          <option value="VOTER_ID">Voter ID</option><option value="RATION_CARD">Ration card</option>
+          <option value="KISAN_CREDIT_CARD">Kisan credit card</option><option value="OTHER">Other</option></select></div>
+        <div class="field"><label for="m-idRef">Document number <span class="hint">for Aadhaar, only the last four digits are kept</span></label><input type="text" id="m-idRef"></div>
+        <div class="field"><label for="m-pan">PAN <span class="hint">optional</span></label><input type="text" id="m-pan"></div>
+        <div class="field"><label for="m-nominee">Nominee</label><input type="text" id="m-nominee"></div>
+        <div class="field"><label for="m-admitted">Date of becoming a member</label><input type="date" id="m-admitted" required></div>
+        <div class="btnrow"><button class="btn primary" type="submit">Save member</button></div>
+      </form>
+
+      <div id="member-extra" hidden>
+        <h4>Land farmed</h4>
+        <div class="tablewrap"><table class="board" id="land"></table></div>
+        <form id="land-form" class="grid3">
+          <div class="field"><label for="l-surveyNo">Survey number</label><input type="text" id="l-surveyNo" required></div>
+          <div class="field"><label for="l-village">Village</label><input type="text" id="l-village"></div>
+          <div class="field"><label for="l-area">Area</label><input type="text" id="l-area" inputmode="decimal" required></div>
+          <div class="field"><label for="l-unit">Unit</label><select id="l-unit"><option value="acre">acres</option><option value="ha">hectares</option></select></div>
+          <div class="field"><label for="l-tenure">Tenure</label><select id="l-tenure"><option value="OWNED">Owned</option><option value="LEASED">Leased</option><option value="SHARECROPPED">Sharecropped</option></select></div>
+          <div class="btnrow"><button class="btn ghost" type="submit">Add land</button></div>
+        </form>
+
+        <h4>Cessation</h4>
+        <p class="hint">Transfer the member's shares to an active member first; a member who is a director must leave the board first.</p>
+        <form id="cease-form" class="grid3">
+          <div class="field"><label for="c-date">Date of cessation</label><input type="date" id="c-date" required></div>
+          <div class="field"><label for="c-reason">Reason</label><input type="text" id="c-reason" required></div>
+          <div class="btnrow"><button class="btn ghost danger" type="submit">Record cessation</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shares -->
+  <section class="panel" data-panel="shares" hidden>
+    <h2>Allot shares</h2>
+    <form id="allot-form" class="grid3">
+      <div class="field"><label for="a-folio">Member</label><select id="a-folio" required></select></div>
+      <div class="field"><label for="a-date">Date of allotment</label><input type="date" id="a-date" required></div>
+      <div class="field"><label for="a-shares">Number of shares</label><input type="number" id="a-shares" min="1" step="1" required></div>
+      <div class="field"><label for="a-authority">Board resolution</label><input type="text" id="a-authority"></div>
+      <div class="field"><label for="a-note">Note</label><input type="text" id="a-note"></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Allot</button></div>
+    </form>
+    <p class="hint" id="allot-hint"></p>
+
+    <h2>Transfer shares</h2>
+    <form id="transfer-form" class="grid3">
+      <div class="field"><label for="t-from">From</label><select id="t-from" required></select></div>
+      <div class="field"><label for="t-to">To <span class="hint">an active member</span></label><select id="t-to" required></select></div>
+      <div class="field"><label for="t-date">Date</label><input type="date" id="t-date" required></div>
+      <div class="field"><label for="t-shares">Number of shares</label><input type="number" id="t-shares" min="1" step="1"></div>
+      <div class="field"><label for="t-numbers">Distinctive numbers <span class="hint">optional, e.g. 11-15; blank moves the lowest</span></label><input type="text" id="t-numbers"></div>
+      <div class="field"><label for="t-consideration">Consideration (₹)</label><input type="text" id="t-consideration" inputmode="decimal"></div>
+      <div class="field"><label for="t-authority">Board approval <span class="hint">resolution reference, required</span></label><input type="text" id="t-authority" required></div>
+      <div class="field"><label for="t-note">Note</label><input type="text" id="t-note"></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Transfer</button></div>
+    </form>
+
+    <h2>Share ledger</h2>
+    <p class="hint">Entries are in date order and are never edited. To correct a mistake, undo the last entry and record it again.</p>
+    <div class="tablewrap"><table class="board" id="ledger"></table></div>
+    <div class="btnrow"><button class="btn ghost danger" type="button" id="undo-ledger">Undo last entry</button></div>
+  </section>
+
+  <!-- Board -->
+  <section class="panel" data-panel="board" hidden>
+    <h2>Board of directors</h2>
+    <div class="tablewrap"><table class="board" id="directors"></table></div>
+    <div class="btnrow"><button class="btn ghost" type="button" id="new-director">Add a director</button></div>
+    <div id="director-panel" class="card-ish" hidden>
+      <h3 id="director-title">Add a director</h3>
+      <form id="director-form" class="grid2">
+        <div class="field"><label for="d-kind">Kind</label><select id="d-kind"><option value="ELECTED">Elected from members</option><option value="CO_OPTED">Co-opted / expert</option><option value="CHIEF_EXECUTIVE">Chief executive (ex officio)</option></select></div>
+        <div class="field"><label for="d-folio">Member <span class="hint">required for an elected director</span></label><select id="d-folio"></select></div>
+        <div class="field"><label for="d-name">Name</label><input type="text" id="d-name" required></div>
+        <div class="field"><label for="d-din">DIN <span class="hint">eight digits</span></label><input type="text" id="d-din" inputmode="numeric"></div>
+        <div class="field"><label for="d-designation">Designation</label><input type="text" id="d-designation" placeholder="Chairperson, director…"></div>
+        <div class="field"><label for="d-appointed">Date of appointment</label><input type="date" id="d-appointed" required></div>
+        <div class="btnrow"><button class="btn primary" type="submit">Save director</button></div>
+      </form>
+      <form id="leave-form" class="grid3" hidden>
+        <div class="field"><label for="dl-date">Left the board on</label><input type="date" id="dl-date" required></div>
+        <div class="field"><label for="dl-reason">Reason</label><input type="text" id="dl-reason" required></div>
+        <div class="btnrow"><button class="btn ghost danger" type="submit">Record leaving</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Meetings -->
+  <section class="panel" data-panel="meetings" hidden>
+    <h2>Meetings</h2>
+    <div class="tablewrap"><table class="board" id="meetings"></table></div>
+    <form id="meeting-form" class="grid3">
+      <div class="field"><label for="g-type">Type</label><select id="g-type"><option value="AGM">Annual general meeting</option><option value="EGM">Extraordinary general meeting</option><option value="BOARD">Board meeting</option></select></div>
+      <div class="field"><label for="g-date">Date</label><input type="date" id="g-date" required></div>
+      <div class="field"><label for="g-venue">Venue</label><input type="text" id="g-venue"></div>
+      <div class="btnrow"><button class="btn ghost" type="submit">Add meeting</button></div>
+    </form>
+
+    <div id="meeting-panel" class="card-ish" hidden>
+      <h3 id="meeting-title"></h3>
+      <p class="hint" id="meeting-quorum"></p>
+      <h4>Attendance</h4>
+      <div class="btnrow"><button class="btn ghost" type="button" id="all-present">Mark all present</button><button class="btn ghost" type="button" id="none-present">Clear</button></div>
+      <div class="checks" id="attendance"></div>
+      <div class="btnrow"><button class="btn primary" type="button" id="save-attendance">Save attendance</button></div>
+
+      <h4>Resolutions</h4>
+      <div class="tablewrap"><table class="board" id="resolutions"></table></div>
+      <form id="resolution-form" class="grid3">
+        <div class="field"><label for="r-text">Resolution</label><input type="text" id="r-text" required></div>
+        <div class="field"><label for="r-kind">Kind</label><select id="r-kind"><option value="ORDINARY">Ordinary</option><option value="SPECIAL">Special (general meetings)</option></select></div>
+        <div class="btnrow"><button class="btn ghost" type="submit">Add resolution</button> <button class="btn ghost danger" type="button" id="drop-resolution">Remove last</button></div>
+      </form>
+
+      <h4>Voting list</h4>
+      <p class="hint">One vote per person present. Leave a cell blank if not recorded; "the rest for" fills every blank on that resolution.</p>
+      <div class="tablewrap"><table class="board" id="votes"></table></div>
+
+      <div class="btnrow">
+        <a class="btn ghost" id="print-attendance" target="_blank" rel="noopener">Printable attendance sheet</a>
+        <a class="btn ghost" id="print-voting" target="_blank" rel="noopener">Printable voting list</a>
+        <a class="btn ghost" id="csv-voting">Voting list CSV</a>
+        <button class="btn ghost danger" type="button" id="delete-meeting">Delete meeting</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company -->
+  <section class="panel" data-panel="company" hidden>
+    <h2>Company particulars and thresholds</h2>
+    <form id="company-form" class="grid2">
+      <div class="field"><label for="co-name">Name of the producer company</label><input type="text" id="co-name"></div>
+      <div class="field"><label for="co-cin">CIN</label><input type="text" id="co-cin"></div>
+      <div class="field"><label for="co-registeredOffice">Registered office</label><input type="text" id="co-registeredOffice"></div>
+      <div class="field"><label for="co-incorporated">Date of incorporation</label><input type="date" id="co-incorporated"></div>
+      <div class="field"><label for="co-yearEnd">Financial year ends <span class="hint">MM-DD</span></label><input type="text" id="co-yearEnd"></div>
+      <div class="field"><label for="co-faceValue">Face value per share (₹)</label><input type="text" id="co-faceValue" inputmode="decimal"></div>
+      <div class="field"><label for="co-generalQuorum">General-meeting quorum <span class="hint">from your articles</span></label><input type="number" id="co-generalQuorum" min="0" step="1"></div>
+      <div class="field"><label for="co-minDirectors">Board: minimum directors <span class="hint">check current rules</span></label><input type="number" id="co-minDirectors" min="1" step="1"></div>
+      <div class="field"><label for="co-maxDirectors">Board: maximum directors <span class="hint">check current rules</span></label><input type="number" id="co-maxDirectors" min="1" step="1"></div>
+      <div class="field"><label for="co-schemeMinMembers">Scheme: minimum members <span class="hint">check current guidelines for your area</span></label><input type="number" id="co-schemeMinMembers" min="0" step="1"></div>
+      <div class="field"><label for="co-maxHoldingPercent">Scheme: largest holding, % of shares <span class="hint">check current guidelines</span></label><input type="text" id="co-maxHoldingPercent" inputmode="decimal"></div>
+      <div class="field"><label for="co-smallMarginalMinPercent">Scheme: small and marginal farmers, minimum % <span class="hint">check current guidelines</span></label><input type="text" id="co-smallMarginalMinPercent" inputmode="decimal"></div>
+      <div class="field"><label for="co-marginalBelowHa">Marginal farmer: below (ha)</label><input type="text" id="co-marginalBelowHa" inputmode="decimal"></div>
+      <div class="field"><label for="co-smallBelowHa">Small farmer: below (ha)</label><input type="text" id="co-smallBelowHa" inputmode="decimal"></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save company</button></div>
+    </form>
+  </section>
+
+  <div class="note">
+    <p>A register-keeping aid, not legal advice and not an MCA filing tool. Thresholds marked "check current rules" are editable because the Act, your articles and the FPO scheme guidelines can differ or change. The tool knows only what you typed in.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>Nothing leaves this machine</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

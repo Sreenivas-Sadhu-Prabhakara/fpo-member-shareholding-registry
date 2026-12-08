@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>FPO Member &amp; Shareholding Registry · Open MSME</title>
+<meta name="description" content="A free, local tool for Farmer Producer Companies: the member register with land and KYC, share allotments and transfers with distinctive numbers, the board, AGM attendance and voting lists, and the statutory registers ready to print.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> FPO Registry <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agriculture · producer companies · India</p>
+    <h1>FPO member &amp; shareholding registry</h1>
+    <p class="lede">A Farmer Producer Company has to keep a statutory register of members, a record of every share allotted and transferred, a register of directors, and minutes and attendance for its meetings. Most run this on loose spreadsheets that do not agree with each other and fail audit. This tool keeps them as one book on your own computer and prints each register from it.</p>
+    <div class="who">
+      <span class="pill">Farmer Producer Companies · CEOs and accountants</span>
+      <span class="pill reg">Companies Act 2013, Chapter XXIA · NABARD / SFAC FPO norms</span>
+      <span class="pill">One jar, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p><strong>Members.</strong> Each member gets the next folio number (M0001, M0002, …) and carries the particulars a register of members needs: name, father's or spouse's name, address and village, date of becoming a member, nominee, and — once they leave — the date and reason of cessation. It also keeps what an FPO is asked about: gender, main produce, a KYC document (for Aadhaar, only the last four digits are ever stored), PAN if any, and each piece of land farmed — survey number, village, area in acres or hectares, and whether it is owned, leased or sharecropped. From the land it classes each member as landless, marginal, small or other.</p>
+
+    <p><strong>Shares, with distinctive numbers.</strong> An allotment gives the member the next block of distinctive numbers at the face value you set, fully paid. A transfer needs the board's approval reference and an <em>active</em> member as transferee; by default it moves the transferor's lowest-numbered shares, or exactly the numbers you name (for example <code>11-15</code>). The ledger is in date order and never edited: to correct a mistake you undo the last entry and record it again. Holdings on any date are found by replaying the ledger, so the register of members, the allotment register and the transfer register can never disagree.</p>
+
+    <p><strong>Cessation.</strong> A member cannot be marked as ceased while still holding shares — transfer them to an active member first — and a member who sits on the board must leave the board first.</p>
+
+    <p><strong>Board.</strong> Directors are elected from members (the member folio is required), co-opted, or the chief executive. The register of directors shows DIN, appointment and leaving. The checks flag a board outside the strength you set, an elected director who is no longer an active member, and a director with no DIN.</p>
+
+    <p><strong>AGM, EGM and board meetings.</strong> For a general meeting the attendance list is the members who held at least one share on the meeting date; for a board meeting, the directors in office that day. Mark who was present, add resolutions, and record each person's vote. The tool counts one vote per person present, applies the ordinary or special majority, checks the quorum, and prints the attendance sheet (with a signature column for the paper copy) and the voting list.</p>
+
+    <p><strong>Registers and checks.</strong> Register of members, register of share allotments, register of share transfers, register of directors, and a member land-holding sheet — each as a printable page and as CSV. The overview lists blockers, warnings and notes, each labelled with where its rule comes from: the Companies Act, the FPO scheme norms, or your articles.</p>
+
+    <h2>Who it's for</h2>
+    <p>The CEO, accountant or company secretary of a Farmer Producer Company in India — typically a few hundred to a few thousand farmer members, a board of five to fifteen, and an annual general meeting in a village hall — and the promoting institutions (CBBOs) that help them keep their books.</p>
+
+    <h2>The rules it implements</h2>
+    <div class="tablewrap">
+    <table class="breakdown">
+      <tr><td><strong>Rule</strong></td><td><strong>Source</strong></td><td><strong>In the tool</strong></td></tr>
+      <tr><td>Producer companies: members are producers or producer institutions; a company of individual members votes one member, one vote, whatever the shareholding</td><td>Companies Act 2013, Chapter XXIA (inserted by the Companies (Amendment) Act, 2020; earlier Part IXA of the Companies Act, 1956)</td><td>Member category; one vote per member present</td></tr>
+      <tr><td>Board of not less than five and not more than fifteen directors</td><td>Chapter XXIA</td><td>Blocker outside the range; both numbers editable</td></tr>
+      <tr><td>Shares pass only to active members, with the board's approval</td><td>Chapter XXIA and your articles — check them</td><td>Transfer refused without an approval reference or to a non-member</td></tr>
+      <tr><td>First AGM within ninety days of incorporation</td><td>Producer-company provisions — <em>check current rules</em></td><td>Warning only</td></tr>
+      <tr><td>Register of members, with the particulars of each member and their shares</td><td>Section 88 (form MGT-1 under the Companies (Management and Administration) Rules, 2014)</td><td>Register of members — the particulars, not the form's layout</td></tr>
+      <tr><td>Nomination by a shareholder</td><td>Section 72</td><td>Nominee field; note when missing</td></tr>
+      <tr><td>Register of directors and key managerial personnel</td><td>Section 170</td><td>Register of directors</td></tr>
+      <tr><td>Every director needs a Director Identification Number</td><td>Section 152(3)</td><td>Warning for a director with no DIN; DIN must be eight digits</td></tr>
+      <tr><td>AGM within six months of the year end, not more than fifteen months after the last; the first within nine months of the first year end</td><td>Section 96</td><td>Due date and overdue blocker</td></tr>
+      <tr><td>Special resolution: votes in favour at least three times the votes against</td><td>Section 114</td><td>Resolution result</td></tr>
+      <tr><td>Board quorum: one third of the directors or two, whichever is higher</td><td>Section 174</td><td>Board-meeting quorum</td></tr>
+      <tr><td>General-meeting quorum</td><td>Your articles</td><td>You enter it; nothing is assumed</td></tr>
+      <tr><td>Attendance registers for meetings</td><td>Secretarial Standards SS-1 and SS-2 (ICSI)</td><td>Printable attendance sheets</td></tr>
+      <tr><td>Minimum members (300 in the plains, 100 in north-eastern and hilly areas), largest holding, share of small and marginal farmers</td><td>Central Sector Scheme for Formation and Promotion of 10,000 FPOs, and NABARD / SFAC norms — <em>check current guidelines</em></td><td>Warnings only; every threshold editable (defaults 300, 10%, 50%)</td></tr>
+      <tr><td>Marginal farmer below 1 ha, small farmer 1 to below 2 ha</td><td>Agriculture Census land classes</td><td>Member class from operated land; limits editable</td></tr>
+    </table>
+    </div>
+
+    <h2>Worked example</h2>
+    <p>Kaveri Valley FPC, incorporated 1 June 2024, face value ₹100, quorum 2 from its articles. Three members are admitted on 1 June: Lakshmi (M0001), Ravi (M0002) and Geetha (M0003, 2 acres owned — 0.8094 ha, so <em>marginal</em>). On 10 June the board allots 10 shares each: M0001 gets numbers 1–10, M0002 11–20, M0003 21–30, ₹1,000 each. On 1 July, with board approval BM 2/2024, Lakshmi transfers 4 shares to Ravi for ₹400. The tool moves her lowest numbers:</p>
+    <pre>Register of members
+M0001  Lakshmi   6 shares   5-10        ₹600.00
+M0002  Ravi     14 shares   1-4, 11-20  ₹1,400.00
+M0003  Geetha   10 shares   21-30       ₹1,000.00
+30 shares issued, paid-up ₹3,000.00</pre>
+    <p>At the AGM on 20 August all three are present; the resolution to adopt the accounts gets 2 for and 1 against and passes as an ordinary resolution. As a special resolution it would fail: 2 is not three times 1. If Lakshmi now wants to leave, cessation is refused until her six shares are transferred to an active member — and, because she chairs the board, until she has left the board.</p>
+    <p>The overview would show, as blockers, a board of one director (five needed) and any AGM that is overdue under section 96; and as scheme warnings, three members against the 300 the scheme expects and holdings above 10% of the shares.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One jar, nothing outside the JDK — no Spring, no runtime dependencies. With Java 21 or later and Maven:</p>
+    <pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/fpo-member-shareholding-registry
+cd fpo-member-shareholding-registry
+mvn -q package
+java -jar target/fpo-member-shareholding-registry.jar
+
+# choose a different port or data file
+java -jar target/fpo-member-shareholding-registry.jar -addr 127.0.0.1:8133 -data ~/fpo.json
+
+# run the tests
+mvn -q test</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file at the path given by <code>-data</code>, shown in the interface. Writes are atomic — a temporary file in the same folder, renamed into place — with owner-only permissions, and a refused change is rolled back so memory and disk never disagree. On opening, the share ledger is replayed and a damaged file is refused rather than half-read. Back it up by copying the file.</p>
+    <p>Member data is personal data: keep the file on a computer only the company's staff use. The tool stores only the last four digits of an Aadhaar number, and makes no outbound network call of any kind — no account, no telemetry, no update check, no third-party script or font, no connection to the MCA portal.</p>
+
+    <h2>Scope and accuracy</h2>
+    <div class="note">
+      <p>A register-keeping aid, not legal advice and not an MCA filing tool. It does not prepare annual returns or e-forms, share certificates, minutes text, dividends or patronage bonus, or accounts. It does not handle partly paid shares, share premium, proxies, postal ballots or e-voting, weighted voting for a company made only of producer institutions, or retirement of directors by rotation. The registers carry the particulars the Act asks for in this tool's own layout, not the prescribed form layout.</p>
+      <p>Statutory thresholds that can change, or that your articles set, are editable and marked "check current rules". It knows only what you typed in: land that was declared wrongly stays wrong.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
