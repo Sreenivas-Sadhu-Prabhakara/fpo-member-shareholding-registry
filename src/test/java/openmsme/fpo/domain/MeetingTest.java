@@ -78,18 +78,39 @@ class MeetingTest {
     }
 
     @Test
-    void boardQuorumIsOneThirdOrTwo() {
+    void boardQuorumIsOneThirdAndAtLeastThree() {
         Registry r = Fixtures.withMembers(7);
         Meeting b = r.addMeeting(Meeting.Type.BOARD, AGM, "", "");
-        assertEquals(2, r.quorum(b), "no directors yet: two");
+        assertEquals(3, r.quorum(b), "no directors yet: three");
         for (int i = 1; i <= 5; i++) {
             Fixtures.director(r, String.format("M%04d", i), "0000000" + i);
         }
-        assertEquals(2, r.quorum(b), "5 directors: one third is 1.67, two is higher");
+        assertEquals(3, r.quorum(b), "5 directors: at least three");
         Fixtures.director(r, "M0006", "00000006");
         Fixtures.director(r, "M0007", "00000007");
         assertEquals(3, r.quorum(b), "7 directors: one third rounds up to 3");
         assertEquals(5, r.quorum(r.addMeeting(Meeting.Type.AGM, AGM, "", "")), "general quorum from the articles");
+        assertEquals(3, ProducerRules.boardQuorum(9));
+        assertEquals(4, ProducerRules.boardQuorum(10));
+        assertEquals(4, ProducerRules.boardQuorum(12));
+        assertEquals(5, ProducerRules.boardQuorum(13));
+    }
+
+    @Test
+    void generalQuorumIsOneFourthOfAllMembersUnlessTheArticlesAskForMore() {
+        assertEquals(75, ProducerRules.generalQuorum(300, 30), "a lower number in the articles does not count");
+        assertEquals(76, ProducerRules.generalQuorum(301, 0));
+        assertEquals(100, ProducerRules.generalQuorum(300, 100));
+        Registry r = Fixtures.withMembers(20);
+        r.add(memberWithoutShares(r));
+        assertEquals(6, r.quorum(r.addMeeting(Meeting.Type.AGM, AGM, "", "")), "21 members, one without shares");
+    }
+
+    private static Member memberWithoutShares(Registry r) {
+        Member m = r.admit();
+        m.particulars("No shares", "", Member.Gender.M, Member.Category.INDIVIDUAL, "", "", "", "", Member.IdType.NONE, "", "",
+                "", Fixtures.INC);
+        return m;
     }
 
     @Test

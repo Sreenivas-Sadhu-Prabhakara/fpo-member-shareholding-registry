@@ -189,8 +189,8 @@ public final class Registers {
             }
         }
         int q = r.quorum(m);
-        String quorum = q == 0 ? "Quorum not set." : "Present " + m.present().size() + " of " + rows.size()
-                + "; quorum " + q + (m.present().size() >= q ? " — met." : " — NOT met.");
+        String quorum = q == 0 ? "No members on this date." : "Present " + m.present().size() + " of " + rows.size()
+                + "; quorum " + q + " (" + r.quorumBasis(m) + ")" + (m.present().size() >= q ? " — met." : " — NOT met.");
         return new Sheet("attendance-" + m.date() + "-" + m.type().name().toLowerCase(), "Attendance — "
                 + m.type().label() + ", " + m.date(), lead(r, m.venue().isEmpty() ? null : "Venue: " + m.venue()),
                 m.type().general()

@@ -6,8 +6,8 @@
 .hint, p.hint { font-size: .85rem; color: var(--ink-3); max-width: 78ch; }
 .flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 16px 0;
   border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
-.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
-.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: color-mix(in srgb, var(--bad) 75%, var(--ink)); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: color-mix(in srgb, var(--ok) 75%, var(--ink)); }
 
 .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 14px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; align-items: end; }
@@ -37,9 +37,9 @@ table.board button:hover { color: var(--ink); border-color: var(--ink-3); }
   padding: 3px 8px; border-radius: 6px; white-space: nowrap; border: 1px solid var(--line-2);
   background: var(--surface-2); color: var(--ink-2); }
 .chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); }
-.chip.red { color: var(--bad); } .chip.red::before { background: var(--bad); }
-.chip.amber { color: var(--warn); } .chip.amber::before { background: var(--warn); }
-.chip.green { color: var(--ok); } .chip.green::before { background: var(--ok); }
+.chip.red { color: color-mix(in srgb, var(--bad) 75%, var(--ink)); } .chip.red::before { background: var(--bad); }
+.chip.amber { color: color-mix(in srgb, var(--warn) 75%, var(--ink)); } .chip.amber::before { background: var(--warn); }
+.chip.green { color: color-mix(in srgb, var(--ok) 75%, var(--ink)); } .chip.green::before { background: var(--ok); }
 
 ul.findings { padding-left: 0; list-style: none; margin: 0; }
 ul.findings li { font-size: .88rem; padding: 7px 10px; margin: 0 0 6px; border-radius: 7px;
@@ -48,7 +48,7 @@ ul.findings li.bad { border-left-color: var(--bad); }
 ul.findings li.warn { border-left-color: var(--warn); }
 ul.findings li strong { text-transform: uppercase; font-size: .7rem; letter-spacing: .05em; margin-right: 6px; }
 ul.findings li.bad strong { color: var(--bad); }
-ul.findings li.warn strong { color: var(--warn); }
+ul.findings li.warn strong { color: color-mix(in srgb, var(--warn) 75%, var(--ink)); }
 
 .verdict-ok .v { color: var(--ok); }
 .verdict-bad .v { color: var(--bad); }

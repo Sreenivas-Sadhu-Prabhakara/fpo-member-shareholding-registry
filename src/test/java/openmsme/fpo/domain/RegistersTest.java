@@ -71,7 +71,7 @@ class RegistersTest {
         r.voteRest(m.id(), 2, Meeting.Vote.FOR);
         Registers.Sheet att = Registers.attendance(r, m);
         assertEquals(5, att.rows().size());
-        assertEquals("Present 5 of 5; quorum 5 — met.", att.tail().get(0));
+        assertEquals("Present 5 of 5; quorum 5 (set by your articles, above one-fourth of 5 members) — met.", att.tail().get(0));
         Registers.Sheet v = Registers.voting(r, m);
         assertEquals(List.of("#", "Folio", "Name", "R1", "R2"), v.headers());
         assertEquals(List.of("5", "M0005", "Farmer 5", "for", "against"), v.rows().get(4));

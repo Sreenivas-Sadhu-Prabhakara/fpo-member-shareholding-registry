@@ -19,7 +19,7 @@ public final class Company {
     private MonthDay yearEnd = MonthDay.of(3, 31);
     private long faceValuePaise = 100_00;
 
-    // Meetings: the articles set the general-meeting quorum, so there is no statutory default here.
+    // A larger general-meeting quorum set by the articles; 0 = none. One-fourth of members always applies (ProducerRules).
     private int generalQuorum = 0;
 
     // Board strength for a producer company (Companies Act 2013, Chapter XXIA): five to fifteen directors.
@@ -94,11 +94,5 @@ public final class Company {
         if (p == null || p.signum() < 0 || p.compareTo(new BigDecimal("100")) > 0) {
             throw new IllegalArgumentException(what + " must be a percentage from 0 to 100");
         }
-    }
-
-    /** The last financial-year end on or before {@code day}. */
-    public LocalDate lastYearEnd(LocalDate day) {
-        LocalDate thisYear = yearEnd.atYear(day.getYear());
-        return thisYear.isAfter(day) ? yearEnd.atYear(day.getYear() - 1) : thisYear;
     }
 }

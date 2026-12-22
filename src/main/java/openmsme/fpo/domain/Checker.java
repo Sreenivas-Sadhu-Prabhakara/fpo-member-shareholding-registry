@@ -76,8 +76,15 @@ public final class Checker {
         board(r, c, today, out);
         agm(r, c, today, out);
         meetings(r, out);
+        int fourth = ProducerRules.oneFourth(s.activeMembers());
+        if (c.generalQuorum() > 0 && c.generalQuorum() < fourth) {
+            out.add(warn(Finding.Source.ACT, "The general-meeting quorum of " + c.generalQuorum() + " saved under Company is below "
+                    + "one-fourth of the " + s.activeMembers() + " members. The articles can only require more (section 378Y), so "
+                    + fourth + " is used."));
+        }
 
-        List<String> noShares = new ArrayList<>(), noKyc = new ArrayList<>(), noNominee = new ArrayList<>();
+        List<String> noShares = new ArrayList<>(), noKyc = new ArrayList<>(), noNominee = new ArrayList<>(),
+                nomineeLate = new ArrayList<>();
         List<String> heavy = new ArrayList<>();
         for (Member m : r.members()) {
             if (!m.activeOn(today)) {
@@ -91,7 +98,8 @@ public final class Checker {
                 noKyc.add(m.folio());
             }
             if (m.nominee().isEmpty() && m.category() == Member.Category.INDIVIDUAL) {
-                noNominee.add(m.folio());
+                LocalDate due = ProducerRules.nominationDue(m.admitted());
+                (today.isAfter(due) ? nomineeLate : noNominee).add(m.folio() + " (by " + due + ")");
             }
             if (l.issued() > 0 && percent(held, l.issued()).compareTo(c.maxHoldingPercent()) > 0) {
                 heavy.add(m.folio() + " (" + percent(held, l.issued()) + "%)");
@@ -104,9 +112,13 @@ public final class Checker {
         if (!noKyc.isEmpty()) {
             out.add(warn(Finding.Source.ARTICLES, noKyc.size() + " member(s) have no KYC document noted: " + list(noKyc) + "."));
         }
+        if (!nomineeLate.isEmpty()) {
+            out.add(warn(Finding.Source.ACT, nomineeLate.size() + " member(s) have no nominee recorded and the three months from "
+                    + "becoming a member are over (section 378ZD(3)): " + list(nomineeLate) + "."));
+        }
         if (!noNominee.isEmpty()) {
-            out.add(new Finding(Finding.Severity.INFO, Finding.Source.ACT, noNominee.size()
-                    + " member(s) have no nominee recorded (nomination, section 72): " + list(noNominee) + "."));
+            out.add(new Finding(Finding.Severity.INFO, Finding.Source.ACT, noNominee.size() + " member(s) have still to nominate, "
+                    + "within three months of becoming a member (section 378ZD(3)): " + list(noNominee) + "."));
         }
 
         // FPO scheme norms: user-editable thresholds, never blockers.
@@ -155,54 +167,40 @@ public final class Checker {
         }
     }
 
-    /**
-     * AGM timing under section 96: within six months of the year end, and not more
-     * than fifteen months after the last AGM; the first within nine months of the
-     * first year end.
-     */
-    public static LocalDate agmDue(Registry r, LocalDate yearEnd) {
-        Meeting last = null;
-        for (Meeting m : r.meetings()) {
-            if (m.type() == Meeting.Type.AGM && !m.date().isAfter(yearEnd) && (last == null || m.date().isAfter(last.date()))) {
-                last = m;
-            }
-        }
-        if (last == null) {
-            return yearEnd.plusMonths(9);
-        }
-        LocalDate due = yearEnd.plusMonths(6);
-        LocalDate gap = last.date().plusMonths(15);
-        return gap.isBefore(due) ? gap : due;
-    }
-
+    /** AGM timing under section 378ZA; the last AGM held decides when the next is due. */
     private static void agm(Registry r, Company c, LocalDate today, List<Finding> out) {
-        if (c.incorporated() == null) {
-            return;
-        }
-        boolean anyAgm = false;
+        LocalDate first = null, last = null;
         for (Meeting m : r.meetings()) {
-            anyAgm |= m.type() == Meeting.Type.AGM;
+            if (m.type() != Meeting.Type.AGM || m.date().isAfter(today)) {
+                continue;
+            }
+            first = first == null || m.date().isBefore(first) ? m.date() : first;
+            last = last == null || m.date().isAfter(last) ? m.date() : last;
         }
-        if (!anyAgm && today.isAfter(c.incorporated().plusDays(90))) {
-            out.add(warn(Finding.Source.ACT, "No AGM recorded. The producer-company provisions call for the first AGM within "
-                    + "ninety days of incorporation (" + c.incorporated().plusDays(90) + ") — check current rules."));
-        }
-        LocalDate ye = c.lastYearEnd(today);
-        if (!ye.isAfter(c.incorporated())) {
-            return;
-        }
-        for (Meeting m : r.meetings()) {
-            if (m.type() == Meeting.Type.AGM && m.date().isAfter(ye)) {
+        LocalDate firstDue = c.incorporated() == null ? null : ProducerRules.firstAgmDue(c.incorporated());
+        if (last == null) {
+            if (firstDue == null) {
                 return;
             }
+            if (today.isAfter(firstDue)) {
+                out.add(block(Finding.Source.ACT, "No AGM is recorded. The first AGM was due by " + firstDue
+                        + ", ninety days from incorporation (section 378ZA(2)); the Registrar cannot extend it. If it was held, add it under Meetings."));
+            } else {
+                out.add(new Finding(Finding.Severity.INFO, Finding.Source.ACT, "The first AGM is due by " + firstDue
+                        + ", ninety days from incorporation (section 378ZA(2))."));
+            }
+            return;
         }
-        LocalDate due = agmDue(r, ye);
+        if (firstDue != null && first.isAfter(firstDue)) {
+            out.add(new Finding(Finding.Severity.INFO, Finding.Source.ACT, "The earliest AGM recorded is of " + first
+                    + "; the first was due by " + firstDue + " (section 378ZA(2)). If an earlier one was held, add it under Meetings."));
+        }
+        LocalDate due = ProducerRules.nextAgmDue(last);
+        String rule = " (section 378ZA(1): one in each year, and not more than fifteen months after the last, held on " + last + ").";
         if (today.isAfter(due)) {
-            out.add(block(Finding.Source.ACT, "No AGM is recorded after the year ended " + ye + "; one was due by " + due
-                    + " (section 96: within six months of the year end, and not more than fifteen months after the last AGM)."));
+            out.add(block(Finding.Source.ACT, "No AGM is recorded after " + last + "; one was due by " + due + rule));
         } else {
-            out.add(new Finding(Finding.Severity.INFO, Finding.Source.ACT, "The AGM for the year ended " + ye + " is due by "
-                    + due + " (section 96)."));
+            out.add(new Finding(Finding.Severity.INFO, Finding.Source.ACT, "The next AGM is due by " + due + rule));
         }
     }
 
@@ -210,11 +208,9 @@ public final class Checker {
         for (Meeting m : r.meetings()) {
             String name = m.type().label() + " of " + m.date();
             int q = r.quorum(m);
-            if (m.type().general() && q == 0) {
-                out.add(warn(Finding.Source.ARTICLES, name + ": set the general-meeting quorum from your articles under Company."));
-            } else if (m.present().size() < q) {
-                out.add(block(m.type().general() ? Finding.Source.ARTICLES : Finding.Source.ACT, name + ": "
-                        + m.present().size() + " present, quorum is " + q + "; business transacted is open to challenge."));
+            if (m.present().size() < q) {
+                out.add(block(Finding.Source.ACT, name + ": " + m.present().size() + " present, quorum is " + q + " ("
+                        + r.quorumBasis(m) + "); business transacted is open to challenge."));
             }
             for (Meeting.Resolution res : m.resolutions()) {
                 if (res.votes().isEmpty()) {

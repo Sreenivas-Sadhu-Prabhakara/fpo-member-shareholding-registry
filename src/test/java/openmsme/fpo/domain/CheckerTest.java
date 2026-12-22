@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.MonthDay;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -54,32 +53,38 @@ class CheckerTest {
     }
 
     @Test
-    void agmDueSixMonthsAfterYearEndOrFifteenMonthsAfterTheLast() {
-        Registry r = healthy();
-        // AGM held 2024-08-20; next year end 2025-03-31: six months gives 2025-09-30, 15 months gives 2025-11-20.
-        assertEquals(LocalDate.of(2025, 9, 30), Checker.agmDue(r, LocalDate.of(2025, 3, 31)));
-        assertTrue(has(Checker.check(r, LocalDate.of(2025, 6, 1)), Finding.Severity.INFO, "due by 2025-09-30"));
-        assertTrue(has(Checker.check(r, LocalDate.of(2025, 10, 1)), Finding.Severity.BLOCKER, "was due by 2025-09-30"));
-        r.addMeeting(Meeting.Type.AGM, LocalDate.of(2025, 9, 25), "", "");
-        assertFalse(has(Checker.check(r, LocalDate.of(2025, 10, 1)), Finding.Severity.BLOCKER, "was due by"));
+    void firstAgmIsDueNinetyDaysFromIncorporation() {
+        Registry r = Fixtures.withMembers(2); // incorporated 2024-06-01
+        assertTrue(has(Checker.check(r, LocalDate.of(2024, 8, 30)), Finding.Severity.INFO, "first AGM is due by 2024-08-30"));
+        assertTrue(has(Checker.check(r, LocalDate.of(2024, 8, 31)), Finding.Severity.BLOCKER, "first AGM was due by 2024-08-30"));
+        r.addMeeting(Meeting.Type.AGM, LocalDate.of(2024, 8, 31), "", "");
+        List<Finding> late = Checker.check(r, LocalDate.of(2024, 9, 1));
+        assertFalse(has(late, Finding.Severity.BLOCKER, "No AGM is recorded"));
+        assertTrue(has(late, Finding.Severity.INFO, "earliest AGM recorded is of 2024-08-31"));
+        assertFalse(has(Checker.check(healthy(), LocalDate.of(2024, 9, 1)), Finding.Severity.INFO, "earliest AGM recorded"));
     }
 
     @Test
-    void fifteenMonthGapCanComeFirst() {
-        Registry r = healthy();
-        r.addMeeting(Meeting.Type.AGM, LocalDate.of(2025, 1, 10), "", "");
-        assertEquals(LocalDate.of(2025, 9, 30), Checker.agmDue(r, LocalDate.of(2025, 3, 31)));
-        Registry s = healthy();
-        s.deleteMeeting(1);
-        s.addMeeting(Meeting.Type.AGM, LocalDate.of(2024, 6, 15), "", "");
-        assertEquals(LocalDate.of(2025, 9, 15), Checker.agmDue(s, LocalDate.of(2025, 3, 31)));
+    void laterAgmIsDueFifteenMonthsAfterTheLastAndOneInEachYear() {
+        Registry r = healthy(); // AGM held 2024-08-20
+        assertTrue(has(Checker.check(r, LocalDate.of(2025, 11, 20)), Finding.Severity.INFO, "next AGM is due by 2025-11-20"));
+        assertTrue(has(Checker.check(r, LocalDate.of(2025, 11, 21)), Finding.Severity.BLOCKER, "one was due by 2025-11-20"));
+        r.addMeeting(Meeting.Type.AGM, LocalDate.of(2025, 11, 20), "", "");
+        assertFalse(has(Checker.check(r, LocalDate.of(2025, 11, 21)), Finding.Severity.BLOCKER, "was due by"));
+        assertEquals(LocalDate.of(2025, 12, 31), ProducerRules.nextAgmDue(LocalDate.of(2024, 10, 10)), "one in each year comes first");
     }
 
     @Test
-    void firstAgmWithinNinetyDaysIsFlaggedForChecking() {
-        Registry r = Fixtures.withMembers(2);
-        assertTrue(has(Checker.check(r, LocalDate.of(2024, 10, 1)), Finding.Severity.WARNING, "ninety days"));
-        assertFalse(has(Checker.check(r, LocalDate.of(2024, 8, 1)), Finding.Severity.WARNING, "ninety days"));
+    void nomineeIsDueThreeMonthsAfterBecomingAMember() {
+        Registry r = Fixtures.withMembers(1);
+        Member m = r.admit();
+        m.particulars("No nominee", "", Member.Gender.M, Member.Category.INDIVIDUAL, "", "", "", "", Member.IdType.NONE, "", "",
+                "", LocalDate.of(2024, 6, 10));
+        r.add(m);
+        assertTrue(has(Checker.check(r, LocalDate.of(2024, 9, 10)), Finding.Severity.INFO, "M0002 (by 2024-09-10)"));
+        List<Finding> late = Checker.check(r, LocalDate.of(2024, 9, 11));
+        assertTrue(has(late, Finding.Severity.WARNING, "M0002 (by 2024-09-10)"));
+        assertFalse(has(late, Finding.Severity.INFO, "still to nominate"));
     }
 
     @Test
@@ -91,12 +96,21 @@ class CheckerTest {
     }
 
     @Test
-    void unsetGeneralQuorumIsAWarning() {
-        Registry r = healthy();
+    void savedQuorumBelowOneFourthIsNamedAndNotUsed() {
+        Registry r = healthy(); // 6 members, so one-fourth is 2
+        setQuorum(r, 1);
+        assertTrue(has(Checker.check(r, LocalDate.of(2024, 9, 2)), Finding.Severity.WARNING, "quorum of 1 saved under Company is below"));
+        assertEquals(2, r.quorum(r.meetings().get(0)));
+        assertEquals(1, r.company().generalQuorum(), "the saved figure is kept");
+        setQuorum(r, 0);
+        assertFalse(has(Checker.check(r, LocalDate.of(2024, 9, 2)), Finding.Severity.WARNING, "saved under Company"));
+        assertEquals(2, r.quorum(r.meetings().get(0)));
+    }
+
+    private static void setQuorum(Registry r, int q) {
         Company c = r.company();
-        c.set(c.name(), c.cin(), "", c.incorporated(), c.yearEnd(), c.faceValuePaise(), 0, 5, 15, 300,
+        c.set(c.name(), c.cin(), "", c.incorporated(), c.yearEnd(), c.faceValuePaise(), q, 5, 15, 300,
                 c.maxHoldingPercent(), c.smallMarginalMinPercent(), c.marginalBelowHa(), c.smallBelowHa());
-        assertTrue(has(Checker.check(r, LocalDate.of(2024, 9, 2)), Finding.Severity.WARNING, "set the general-meeting quorum"));
     }
 
     @Test
@@ -139,16 +153,6 @@ class CheckerTest {
         List<Finding> fs = Checker.check(r, LocalDate.of(2024, 7, 1));
         assertTrue(has(fs, Finding.Severity.WARNING, "hold no shares: M0003"));
         assertTrue(has(fs, Finding.Severity.WARNING, "no KYC document noted: M0003"));
-        assertTrue(has(fs, Finding.Severity.INFO, "no nominee recorded"));
-    }
-
-    @Test
-    void lastYearEnd() {
-        Company c = new Company();
-        assertEquals(LocalDate.of(2025, 3, 31), c.lastYearEnd(LocalDate.of(2025, 3, 31)));
-        assertEquals(LocalDate.of(2024, 3, 31), c.lastYearEnd(LocalDate.of(2025, 3, 30)));
-        c.set("X", "", "", null, MonthDay.of(12, 31), 10_00, 0, 5, 15, 0, BigDecimal.TEN, BigDecimal.ZERO, BigDecimal.ONE,
-                BigDecimal.TWO);
-        assertEquals(LocalDate.of(2024, 12, 31), c.lastYearEnd(LocalDate.of(2025, 6, 1)));
+        assertTrue(has(fs, Finding.Severity.INFO, "still to nominate"));
     }
 }

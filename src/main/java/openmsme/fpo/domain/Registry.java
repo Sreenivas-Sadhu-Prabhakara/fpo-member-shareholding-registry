@@ -369,17 +369,33 @@ public final class Registry {
         }
     }
 
-    /**
-     * Quorum needed for a meeting. General meetings: the number the company has
-     * set from its articles (0 = not set). Board: one third of the directors in
-     * office or two, whichever is higher (Companies Act 2013, section 174).
-     */
-    public int quorum(Meeting m) {
-        if (m.type().general()) {
-            return company.generalQuorum();
+    /** Everyone who is a member on that day, with or without shares: the total membership the quorum counts. */
+    public int membership(LocalDate day) {
+        int n = 0;
+        for (Member m : members) {
+            if (m.activeOn(day)) {
+                n++;
+            }
         }
-        int n = directorsInOffice(m.date()).size();
-        return Math.max(2, (n + 2) / 3);
+        return n;
+    }
+
+    /** Quorum needed for a meeting on its date, by {@link ProducerRules}. */
+    public int quorum(Meeting m) {
+        return m.type().general()
+                ? ProducerRules.generalQuorum(membership(m.date()), company.generalQuorum())
+                : ProducerRules.boardQuorum(directorsInOffice(m.date()).size());
+    }
+
+    /** How that number was reached, with the section. */
+    public String quorumBasis(Meeting m) {
+        if (!m.type().general()) {
+            return "one-third of " + directorsInOffice(m.date()).size() + " directors, at least three, section 378V(4)";
+        }
+        int n = membership(m.date());
+        return company.generalQuorum() > ProducerRules.oneFourth(n)
+                ? "set by your articles, above one-fourth of " + n + " members"
+                : "one-fourth of " + n + " members, section 378Y";
     }
 
     // ---------- loading ----------

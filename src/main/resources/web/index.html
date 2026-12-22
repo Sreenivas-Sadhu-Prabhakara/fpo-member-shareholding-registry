@@ -82,7 +82,7 @@
           <option value="KISAN_CREDIT_CARD">Kisan credit card</option><option value="OTHER">Other</option></select></div>
         <div class="field"><label for="m-idRef">Document number <span class="hint">for Aadhaar, only the last four digits are kept</span></label><input type="text" id="m-idRef"></div>
         <div class="field"><label for="m-pan">PAN <span class="hint">optional</span></label><input type="text" id="m-pan"></div>
-        <div class="field"><label for="m-nominee">Nominee</label><input type="text" id="m-nominee"></div>
+        <div class="field"><label for="m-nominee">Nominee <span class="hint">within three months of becoming a member (section 378ZD)</span></label><input type="text" id="m-nominee"></div>
         <div class="field"><label for="m-admitted">Date of becoming a member</label><input type="date" id="m-admitted" required></div>
         <div class="btnrow"><button class="btn primary" type="submit">Save member</button></div>
       </form>
@@ -216,7 +216,7 @@
       <div class="field"><label for="co-incorporated">Date of incorporation</label><input type="date" id="co-incorporated"></div>
       <div class="field"><label for="co-yearEnd">Financial year ends <span class="hint">MM-DD</span></label><input type="text" id="co-yearEnd"></div>
       <div class="field"><label for="co-faceValue">Face value per share (₹)</label><input type="text" id="co-faceValue" inputmode="decimal"></div>
-      <div class="field"><label for="co-generalQuorum">General-meeting quorum <span class="hint">from your articles</span></label><input type="number" id="co-generalQuorum" min="0" step="1"></div>
+      <div class="field"><label for="co-generalQuorum">General-meeting quorum in your articles <span class="hint">if above one-fourth of members, the least the Act allows (section 378Y); else 0</span></label><input type="number" id="co-generalQuorum" min="0" step="1"></div>
       <div class="field"><label for="co-minDirectors">Board: minimum directors <span class="hint">check current rules</span></label><input type="number" id="co-minDirectors" min="1" step="1"></div>
       <div class="field"><label for="co-maxDirectors">Board: maximum directors <span class="hint">check current rules</span></label><input type="number" id="co-maxDirectors" min="1" step="1"></div>
       <div class="field"><label for="co-schemeMinMembers">Scheme: minimum members <span class="hint">check current guidelines for your area</span></label><input type="number" id="co-schemeMinMembers" min="0" step="1"></div>

@@ -297,6 +297,7 @@ final class Codec {
         Map<String, Object> m = meeting(x);
         m.put("label", x.type().label());
         m.put("quorum", r.quorum(x));
+        m.put("quorumBasis", r.quorumBasis(x));
         List<Object> entitled = new ArrayList<>();
         if (x.type().general()) {
             Ledger l = Ledger.replay(r.events(), x.date());

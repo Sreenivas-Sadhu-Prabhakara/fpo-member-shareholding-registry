@@ -317,7 +317,7 @@
     if (!S.meetings.length) { t.appendChild(row(["No meetings recorded."])); return; }
     t.appendChild(row(["Date", "Meeting", "Venue", "Present", "Quorum", "Resolutions", ""], true));
     S.meetings.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).forEach(function (m) {
-      var met = m.quorum === 0 ? chip("not set", "amber") : m.present.length >= m.quorum ? chip("met", "green") : chip("not met", "red");
+      var met = m.quorum === 0 ? chip("no members", "amber") : m.present.length >= m.quorum ? chip("met", "green") : chip("not met", "red");
       var tr = row([m.date, m.label, m.venue, m.present.length + " / " + m.entitled.length, met, m.resolutions.length,
         button("Open", function () { meetingSel = m.id; drawMeeting(); drawMeetings(); })]);
       if (m.id === meetingSel) tr.className = "sel";
@@ -332,7 +332,7 @@
     panel.hidden = false;
     byId("meeting-title").textContent = m.label + " · " + m.date + (m.venue ? " · " + m.venue : "");
     byId("meeting-quorum").textContent = (m.entitled.length + " " + (m.type === "BOARD" ? "directors in office" : "members holding shares") +
-      " on the day. Quorum " + (m.quorum || "not set — enter it under Company") + ". " + m.present.length + " marked present.");
+      " on the day. Quorum " + m.quorum + " (" + m.quorumBasis + "). " + m.present.length + " marked present.");
     var box = byId("attendance");
     clear(box);
     if (!m.entitled.length) box.appendChild(el("p", "hint", m.type === "BOARD" ? "No directors in office on this date." : "No members held shares on this date."));
