@@ -55,14 +55,14 @@
     <ul class="findings" id="findings"></ul>
     <h2>Registers</h2>
     <p class="hint">Each register opens as a printable page, or downloads as CSV for a spreadsheet. Attendance and voting lists are under Meetings.</p>
-    <div class="tablewrap"><table class="board" id="registers"></table></div>
+    <div tabindex="0" class="tablewrap"><table class="board" id="registers"></table></div>
   </section>
 
   <!-- Members -->
   <section class="panel" data-panel="members" hidden>
     <h2>Members</h2>
     <div class="field"><label for="member-filter">Find a member <span class="hint">name, folio or village</span></label><input type="search" id="member-filter"></div>
-    <div class="tablewrap"><table class="board" id="members"></table></div>
+    <div tabindex="0" class="tablewrap"><table class="board" id="members"></table></div>
     <div class="btnrow"><button class="btn ghost" type="button" id="new-member">Admit a member</button></div>
 
     <div id="member-panel" class="card-ish" hidden>
@@ -89,7 +89,7 @@
 
       <div id="member-extra" hidden>
         <h4>Land farmed</h4>
-        <div class="tablewrap"><table class="board" id="land"></table></div>
+        <div tabindex="0" class="tablewrap"><table class="board" id="land"></table></div>
         <form id="land-form" class="grid3">
           <div class="field"><label for="l-surveyNo">Survey number</label><input type="text" id="l-surveyNo" required></div>
           <div class="field"><label for="l-village">Village</label><input type="text" id="l-village"></div>
@@ -138,14 +138,14 @@
 
     <h2>Share ledger</h2>
     <p class="hint">Entries are in date order and are never edited. To correct a mistake, undo the last entry and record it again.</p>
-    <div class="tablewrap"><table class="board" id="ledger"></table></div>
+    <div tabindex="0" class="tablewrap"><table class="board" id="ledger"></table></div>
     <div class="btnrow"><button class="btn ghost danger" type="button" id="undo-ledger">Undo last entry</button></div>
   </section>
 
   <!-- Board -->
   <section class="panel" data-panel="board" hidden>
     <h2>Board of directors</h2>
-    <div class="tablewrap"><table class="board" id="directors"></table></div>
+    <div tabindex="0" class="tablewrap"><table class="board" id="directors"></table></div>
     <div class="btnrow"><button class="btn ghost" type="button" id="new-director">Add a director</button></div>
     <div id="director-panel" class="card-ish" hidden>
       <h3 id="director-title">Add a director</h3>
@@ -169,7 +169,7 @@
   <!-- Meetings -->
   <section class="panel" data-panel="meetings" hidden>
     <h2>Meetings</h2>
-    <div class="tablewrap"><table class="board" id="meetings"></table></div>
+    <div tabindex="0" class="tablewrap"><table class="board" id="meetings"></table></div>
     <form id="meeting-form" class="grid3">
       <div class="field"><label for="g-type">Type</label><select id="g-type"><option value="AGM">Annual general meeting</option><option value="EGM">Extraordinary general meeting</option><option value="BOARD">Board meeting</option></select></div>
       <div class="field"><label for="g-date">Date</label><input type="date" id="g-date" required></div>
@@ -186,7 +186,7 @@
       <div class="btnrow"><button class="btn primary" type="button" id="save-attendance">Save attendance</button></div>
 
       <h4>Resolutions</h4>
-      <div class="tablewrap"><table class="board" id="resolutions"></table></div>
+      <div tabindex="0" class="tablewrap"><table class="board" id="resolutions"></table></div>
       <form id="resolution-form" class="grid3">
         <div class="field"><label for="r-text">Resolution</label><input type="text" id="r-text" required></div>
         <div class="field"><label for="r-kind">Kind</label><select id="r-kind"><option value="ORDINARY">Ordinary</option><option value="SPECIAL">Special (general meetings)</option></select></div>
@@ -195,7 +195,7 @@
 
       <h4>Voting list</h4>
       <p class="hint">One vote per person present. Leave a cell blank if not recorded; "the rest for" fills every blank on that resolution.</p>
-      <div class="tablewrap"><table class="board" id="votes"></table></div>
+      <div tabindex="0" class="tablewrap"><table class="board" id="votes"></table></div>
 
       <div class="btnrow">
         <a class="btn ghost" id="print-attendance" target="_blank" rel="noopener">Printable attendance sheet</a>

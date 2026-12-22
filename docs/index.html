@@ -54,7 +54,7 @@
     <p>The CEO, accountant or company secretary of a Farmer Producer Company in India — typically a few hundred to a few thousand farmer members, a board of five to fifteen, and an annual general meeting in a village hall — and the promoting institutions (CBBOs) that help them keep their books.</p>
 
     <h2>The rules it implements</h2>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
     <table class="breakdown">
       <tr><td><strong>Rule</strong></td><td><strong>Source</strong></td><td><strong>In the tool</strong></td></tr>
       <tr><td>Producer companies: members are producers or producer institutions; a company of individual members votes one member, one vote, whatever the shareholding</td><td>Companies Act 2013, Chapter XXIA (inserted by the Companies (Amendment) Act, 2020; earlier Part IXA of the Companies Act, 1956)</td><td>Member category; one vote per member present</td></tr>
@@ -77,7 +77,7 @@
 
     <h2>Worked example</h2>
     <p>Kaveri Valley FPC, incorporated 1 June 2024, face value ₹100, quorum 2 from its articles. Three members are admitted on 1 June: Lakshmi (M0001), Ravi (M0002) and Geetha (M0003, 2 acres owned — 0.8094 ha, so <em>marginal</em>). On 10 June the board allots 10 shares each: M0001 gets numbers 1–10, M0002 11–20, M0003 21–30, ₹1,000 each. On 1 July, with board approval BM 2/2024, Lakshmi transfers 4 shares to Ravi for ₹400. The tool moves her lowest numbers:</p>
-    <pre>Register of members
+    <pre tabindex="0">Register of members
 M0001  Lakshmi   6 shares   5-10        ₹600.00
 M0002  Ravi     14 shares   1-4, 11-20  ₹1,400.00
 M0003  Geetha   10 shares   21-30       ₹1,000.00
@@ -87,7 +87,7 @@ M0003  Geetha   10 shares   21-30       ₹1,000.00
 
     <h2>Install &amp; run</h2>
     <p>One jar, nothing outside the JDK — no Spring, no runtime dependencies. With Java 21 or later and Maven:</p>
-    <pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/fpo-member-shareholding-registry
+    <pre tabindex="0">git clone https://github.com/Sreenivas-Sadhu-Prabhakara/fpo-member-shareholding-registry
 cd fpo-member-shareholding-registry
 mvn -q package
 java -jar target/fpo-member-shareholding-registry.jar
