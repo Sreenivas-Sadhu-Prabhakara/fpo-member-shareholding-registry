@@ -317,7 +317,8 @@
     if (!S.meetings.length) { t.appendChild(row(["No meetings recorded."])); return; }
     t.appendChild(row(["Date", "Meeting", "Venue", "Present", "Quorum", "Resolutions", ""], true));
     S.meetings.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).forEach(function (m) {
-      var met = m.quorum === 0 ? chip("no members", "amber") : m.present.length >= m.quorum ? chip("met", "green") : chip("not met", "red");
+      var met = m.quorum === 0 ? chip("no members", "amber") : m.date > S.today ? chip("not held yet", "amber")
+        : m.present.length >= m.quorum ? chip("met", "green") : chip("not met", "red");
       var tr = row([m.date, m.label, m.venue, m.present.length + " / " + m.entitled.length, met, m.resolutions.length,
         button("Open", function () { meetingSel = m.id; drawMeeting(); drawMeetings(); })]);
       if (m.id === meetingSel) tr.className = "sel";

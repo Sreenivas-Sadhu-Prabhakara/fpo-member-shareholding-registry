@@ -96,6 +96,17 @@ class CheckerTest {
     }
 
     @Test
+    void aMeetingNotYetHeldIsNotJudgedOnQuorum() {
+        Registry r = healthy();
+        r.addMeeting(Meeting.Type.AGM, LocalDate.of(2025, 8, 10), "", "");
+        List<Finding> before = Checker.check(r, LocalDate.of(2025, 8, 9));
+        assertFalse(has(before, Finding.Severity.BLOCKER, "Annual general meeting of 2025-08-10"));
+        assertTrue(has(before, Finding.Severity.INFO, "Annual general meeting of 2025-08-10: not held yet; it will need 5 present (set by your articles"));
+        // From the day itself, nobody marked present is a meeting without quorum.
+        assertTrue(has(Checker.check(r, LocalDate.of(2025, 8, 10)), Finding.Severity.BLOCKER, "Annual general meeting of 2025-08-10: 0 present"));
+    }
+
+    @Test
     void savedQuorumBelowOneFourthIsNamedAndNotUsed() {
         Registry r = healthy(); // 6 members, so one-fourth is 2
         setQuorum(r, 1);

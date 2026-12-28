@@ -75,7 +75,7 @@ public final class Checker {
 
         board(r, c, today, out);
         agm(r, c, today, out);
-        meetings(r, out);
+        meetings(r, today, out);
         int fourth = ProducerRules.oneFourth(s.activeMembers());
         if (c.generalQuorum() > 0 && c.generalQuorum() < fourth) {
             out.add(warn(Finding.Source.ACT, "The general-meeting quorum of " + c.generalQuorum() + " saved under Company is below "
@@ -204,11 +204,15 @@ public final class Checker {
         }
     }
 
-    private static void meetings(Registry r, List<Finding> out) {
+    private static void meetings(Registry r, LocalDate today, List<Finding> out) {
         for (Meeting m : r.meetings()) {
             String name = m.type().label() + " of " + m.date();
             int q = r.quorum(m);
-            if (m.present().size() < q) {
+            if (m.date().isAfter(today)) {
+                // Recorded ahead, say to print the attendance sheet: nothing has been transacted to challenge yet.
+                out.add(new Finding(Finding.Severity.INFO, Finding.Source.ACT, name + ": not held yet; it will need " + q
+                        + " present (" + r.quorumBasis(m) + ")."));
+            } else if (m.present().size() < q) {
                 out.add(block(Finding.Source.ACT, name + ": " + m.present().size() + " present, quorum is " + q + " ("
                         + r.quorumBasis(m) + "); business transacted is open to challenge."));
             }

@@ -69,6 +69,10 @@ class RegistersTest {
         r.vote(m.id(), 2, "M0004", Meeting.Vote.AGAINST);
         r.voteRest(m.id(), 1, Meeting.Vote.FOR);
         r.voteRest(m.id(), 2, Meeting.Vote.FOR);
+        // Printed before anyone is marked, say for signatures on the day: no verdict yet.
+        Meeting planned = r.addMeeting(Meeting.Type.AGM, LocalDate.of(2025, 9, 20), "School hall", "");
+        assertEquals("Quorum 5 (set by your articles, above one-fourth of 5 members); nobody is marked present yet.",
+                Registers.attendance(r, planned).tail().get(0));
         Registers.Sheet att = Registers.attendance(r, m);
         assertEquals(5, att.rows().size());
         assertEquals("Present 5 of 5; quorum 5 (set by your articles, above one-fourth of 5 members) — met.", att.tail().get(0));
